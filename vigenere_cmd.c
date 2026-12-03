@@ -74,7 +74,7 @@ static void vigenere_arquivo(char nome[], char chave[], int decifrar)
 
     while (letra != EOF) {
 
-        fputc(vigenere_letra((*char*)letra, chave,
+        fputc(vigenere_letra((char)letra, chave,
                              &indice, decifrar), saida);
 
         letra = fgetc(entrada);
