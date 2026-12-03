@@ -40,6 +40,9 @@ int main(void){
             cmd_cat();
         } else if (iguais(comando, "cesar") == 1) {
             cmd_cesar();
+        
+        } else if (iguais(comando, "vigenere") == 1) {
+            cmd_vigenere();
         } else {
             printf(COR_AMARELO "Comando desconhecido: %s (digite ajuda)\n" COR_RESET, comando);
         }
