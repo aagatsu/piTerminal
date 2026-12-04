@@ -1,29 +1,25 @@
 # Terminal PI II
 
-Terminal desenvolvido em linguagem C, feito para o Projeto Integrador II (Cibersegurança e Criptografia), PUC-Campinas.
+Terminal desenvolvido em linguagem C para o Projeto Integrador II (Cibersegurança e Criptografia), PUC-Campinas.
 
-O programa mostra um prompt, lê o que o usuário digita, interpreta a linha como um comando e executa a ação correspondente, repetindo esse processo até o usuário digitar `sair`.
+O programa mostra um prompt, lê o que o usuário digita, interpreta a linha como um comando e executa a ação correspondente, repetindo o processo até o usuário digitar `sair`.
 
 ## Integrantes
 
 - Ana Lúcia Eller Sano - RA: 26026041 (NALUzy)
 - Ana Carolina Dias - RA: 26028667 (anadsvieira)
-- Emile Cristine - RA: 26892562 (EmileCristine)
-- Gustavo - RA: 26891432 (aagatsu)
+- Emile Cristine Gomes Nogueira - RA: 26892562 (EmileCristine)
+- Gustavo Souza Carreira Filho - RA: 26891432 (aagatsu)
 - João Carlin - RA: 26004347 (joaocarlin-ds)
 - Thamize Muniz Bueno - RA: 26027163 (muniztb)
 
 ## Compilação
 
-É preciso ter o `gcc` instalado. O código usa apenas a biblioteca padrão `stdio.h`.
+É preciso ter o `gcc` instalado. O projeto não usa bibliotecas de criptografia.
 
-Na pasta do projeto, execute:
-
-```powershell
-gcc *.c auth/*.c -o main.exe
 ```
-
-Esse comando compila automaticamente os arquivos `.c` da pasta principal e da pasta `auth/`.
+gcc *.c auth/*.c -o main
+```
 
 ## Uso
 
@@ -31,11 +27,13 @@ Esse comando compila automaticamente os arquivos `.c` da pasta principal e da pa
 ./main
 ```
 
-No Windows, use `main.exe` (ou `.\main`, conforme o terminal).
+No Windows, use `.\main.exe`.
 
 O prompt aparece como `>`. Digite um comando e aperte Enter. Para sair, digite `sair`.
 
-## Comandos da entrega A1
+## Comandos
+
+### Gerais
 
 | Comando | O que faz |
 |---|---|
@@ -43,49 +41,92 @@ O prompt aparece como `>`. Digite um comando e aperte Enter. Para sair, digite `
 | `ajuda <comando>` | Mostra a sintaxe e um exemplo do comando. |
 | `sair` | Encerra o terminal. |
 | `ec <texto>` | Escreve o texto na tela. |
-| `criar <arquivo> <texto>` | Cria um arquivo com o texto. (substitui, se já existir) |
+| `criar <arquivo> <texto>` | Cria um arquivo com o texto (substitui, se já existir). |
 | `cat <arquivo>` | Mostra o conteúdo de um arquivo. |
-| `cesar cifrar -t <texto> <deslocamento>` | Cifra um texto com a cifra de César. |
-| `cesar cifrar -f <arquivo> <deslocamento>` | Cifra um arquivo; o resultado vai para `<arquivo>.cifrado`. |
-| `cesar decifrar -t <texto> <deslocamento>` | Decifra um texto. |
-| `cesar decifrar -f <arquivo> <deslocamento>` | Decifra um arquivo; o resultado vai para `<arquivo>.decifrado`. |
 
-## Comandos de autenticação da entrega A2
+### Usuários e sessão
 
 | Comando | O que faz |
 |---|---|
-| `registrar <usuario>` | Cria uma conta; pede a senha duas vezes e salva sua transformação. |
-| `login <usuario>` | Solicita a senha e inicia uma sessão. |
+| `registrar <usuario>` | Cria uma conta. A senha é pedida duas vezes. |
+| `login <usuario>` | Pede a senha e inicia a sessão. |
 | `logout` | Encerra a sessão atual. |
-| `quem-sou` | Informa o usuário logado ou avisa que não há sessão ativa. |
+| `quem-sou` | Mostra o usuário da sessão. |
+
+### Cifra de César
+
+| Comando | O que faz |
+|---|---|
+| `cesar cifrar -t <texto> <deslocamento>` | Cifra um texto. |
+| `cesar cifrar -f <arquivo> <deslocamento>` | Cifra um arquivo; gera `<arquivo>.cifrado`. |
+| `cesar decifrar -t <texto> <deslocamento>` | Decifra um texto. |
+| `cesar decifrar -f <arquivo> <deslocamento>` | Decifra um arquivo; gera `<arquivo>.decifrado`. |
+
+### Cifra de Vigenère
+
+| Comando | O que faz |
+|---|---|
+| `vigenere cifrar -t <texto> <chave>` | Cifra um texto. |
+| `vigenere cifrar -f <arquivo> <chave>` | Cifra um arquivo; gera `<arquivo>.cifrado`. |
+| `vigenere decifrar -t <texto> <chave>` | Decifra um texto. |
+| `vigenere decifrar -f <arquivo> <chave>` | Decifra um arquivo; gera `<arquivo>.decifrado`. |
+
+## Exemplos
+
+```
+> cesar cifrar -t ABC 3
+DEF
+> vigenere cifrar -t ATAQUE SOL
+SHLIIP
+> vigenere decifrar -t SHLIIP SOL
+ATAQUE
+> registrar ana
+Senha:
+Repita a senha:
+Usuario ana cadastrado com sucesso.
+> login ana
+Senha:
+Bem-vindo, ana!
+> quem-sou
+ana
+> logout
+Sessao encerrada.
+```
 
 ## Regras de uso
 
-- **Aspas:** um texto com espaços deve ficar entre aspas duplas, por exemplo `cesar cifrar -t "ola mundo" 3`. Nos comandos `ec` e `criar`, as palavras soltas também funcionam.
-- **Deslocamento:** é um número inteiro de 0 a 25. Qualquer outro valor gera erro.
-- **Cifra de César:** cada letra é deslocada no alfabeto de forma circular (depois do Z vem o A). Maiúsculas continuam maiúsculas e minúsculas continuam minúsculas. Espaços, números e pontuação não mudam. Letras com acento não são alteradas.
-- **Nomes de arquivo:** o comando `criar` não aceita nomes com barras (`/` ou `\`, ou seja, só cria arquivos na pasta de trabalho do terminal.
-- **Erros:** comando desconhecido, argumentos faltando ou a mais, arquivo inexistente e deslocamento inválido mostram uma mensagem explicando o problema, sem encerrar o programa.
-- **Autenticação:** `registrar` pede a senha duas vezes e usa a cifra de Vigenère com a chave `matrix` antes de gravá-la em `usuarios.txt`. `login` aplica a mesma transformação antes da comparação. A cifra transforma letras; números e símbolos permanecem inalterados.
-
-## Limites
-
-- Uma linha digitada pode ter até 255 letras; o que passar disso é ignorado.
-- Cada palavra (nome de arquivo, texto, etc.) pode ter até 255 letras.
+- **Aspas:** um texto com espaços deve ficar entre aspas duplas, como em `cesar cifrar -t "ola mundo" 3`. Em `ec` e `criar`, palavras soltas também funcionam.
+- **Deslocamento (César):** número inteiro de 0 a 25.
+- **Chave (Vigenère):** somente letras, sem espaços, números ou acentos. Maiúsculas e minúsculas na chave têm o mesmo efeito.
+- **Letras:** as cifras preservam maiúsculas e minúsculas. Espaços, números, pontuação e letras acentuadas não mudam.
+- **Nomes de arquivo:** `criar` não aceita barras (`/` ou `\`).
+- **Usuário:** até 50 caracteres, sem espaços, e não pode repetir.
+- **Senha:** de 1 a 50 caracteres, sem espaços nem aspas. Antes de ser gravada, é cifrada com Vigenère usando a chave `matrix`.
 
 ## Organização do código
 
-Os arquivos do projeto estão divididos em blocos:
+| Arquivo | Conteúdo |
+|---|---|
+| `main.c` | Laço principal e escolha do comando. |
+| `entrada.c` / `entrada.h` | Leitura da linha, separação em palavras e comparação de textos. |
+| `comandos.c` / `comandos.h` | `ajuda` e `ec`. |
+| `arquivos.c` / `arquivos.h` | `criar` e `cat`. |
+| `cesar.c` / `cesar.h` | Cifra de César. |
+| `vigenere.c` / `vigenere.h` | Algoritmo da cifra de Vigenère. |
+| `vigenere_cmd.c` | Comando `vigenere`: validação, texto e arquivo. |
+| `auth/auth.h` e `auth/auth_core.c` | Declarações e funções compartilhadas da autenticação. |
+| `auth/registrar.c`, `login.c`, `logout.c`, `quem_sou.c` | Um arquivo para cada comando de usuário. |
+| `cores.h` | Cores ANSI usadas nas mensagens. |
+| `usuarios.txt` | Contas cadastradas, uma por linha. |
 
-1. **Funções auxiliares:** `iguais` (compara textos), `ler_linha` (lê a linha digitada), `ler_palavra` (lê a próxima palavra da linha) e `tem_barra`.
-2. **Comandos:** `cmd_ajuda`, `cmd_ec`, `cmd_criar` e `cmd_cat`.
-3. **Cifra de César:** `deslocar_letra`, `converter_numero`, `juntar_nome`, `cesar_arquivo` e `cmd_cesar`.
-4. **Autenticação:** os comandos ficam na pasta `auth/`: `registrar.c`, `login.c`, `logout.c` e `quem_sou.c`, com `auth_core.c` para funções compartilhadas e `auth.h` para as declarações.
-5. **Programa principal:** `main`, com o laço que lê a linha, identifica o comando e chama a função correspondente.
+## Limitações conhecidas
+
+- A proteção da senha é simples e reversível: a chave é fixa e está no código. Números e símbolos não são alterados. Não use senhas reais.
+- A senha aparece na tela enquanto é digitada.
+- Linhas e palavras têm no máximo 255 caracteres.
 
 ## Estado do projeto
 
-- [x] Laço de comandos e leitura da linha.
-- [x] `ajuda`, `sair`, `ec`, `criar`, `cat`.
-- [x] `cesar cifrar` e `cesar decifrar` (texto e arquivo).
-- [x] Entrega A2: `registrar`, `login`, `logout` e `quem-sou`.
+- [x] Entrega A1: `ajuda`, `sair`, `ec`, `criar`, `cat` e cifra de César.
+- [x] Entrega A2: `registrar`, `login`, `logout`, `quem-sou` e cifra de Vigenère.
+- [x] Senha transformada antes de ser gravada.
