@@ -78,7 +78,7 @@ int buscar_usuario(char nome[], char guardada[]) {
 
     arquivo = fopen(ARQ_USUARIOS, "r");
     if (arquivo == NULL) {
-        return 0;   /* arquivo ainda nao existe: ninguem cadastrado */
+        return 0;   
     }
     while (ler_linha_arquivo(arquivo) == 1) {
         pos = 0;
