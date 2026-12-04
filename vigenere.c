@@ -13,7 +13,11 @@ char vigenere_letra(char letra, char chave[], int *indice, int decifrar)
 
     if (letra >= 'A' && letra <= 'Z') {
 
-        deslocamento = chave[*indice] - 'A';
+        if (chave[*indice] >= 'a' && chave[*indice] <= 'z') {
+            deslocamento = chave[*indice] - 'a';
+        } else {
+            deslocamento = chave[*indice] - 'A';
+        }
         valor = letra - 'A';
 
         if (decifrar == 1) {

@@ -4,7 +4,7 @@
 #include "comandos.h"
 #include "arquivos.h"
 #include "cesar.h"
-#include "usuarios.h"
+#include "auth/auth.h"
 
 int main(void){
     char comando[TAM];
@@ -31,6 +31,7 @@ int main(void){
         if (iguais(comando, "ajuda") == 1) {
             cmd_ajuda();
         } else if (iguais(comando, "sair") == 1) {
+            encerrar_sessao();
             printf("Ate logo!\n");
             continuar = 0;
         } else if (iguais(comando, "ec") == 1) {
