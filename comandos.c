@@ -19,6 +19,10 @@ void cmd_ajuda(void)
         printf("  " COR_ROXO "cesar decifrar" COR_RESET "     decifra com a cifra de Cesar\n");
         printf("  " COR_ROXO "vigenere cifrar" COR_RESET "     cifra com a cifra de Vigenere\n");
         printf("  " COR_ROXO "vigenere decifrar" COR_RESET "   decifra com a cifra de Vigenere\n");
+        printf("  " COR_ROXO "registrar" COR_RESET " <user>   cria uma conta de usuario\n");
+        printf("  " COR_ROXO "login" COR_RESET " <user>       inicia uma sessao\n");
+        printf("  " COR_ROXO "logout" COR_RESET "             encerra a sessao atual\n");
+        printf("  " COR_ROXO "quem-sou" COR_RESET "           informa o usuario da sessao\n");
     }
     else if (iguais(nome, "ajuda") == 1)
     {
@@ -61,6 +65,28 @@ void cmd_ajuda(void)
         printf("         vigenere decifrar -t \"texto\" <chave>\n");
         printf("         vigenere decifrar -f <arquivo> <chave>\n");
         printf(COR_AMARELO "Exemplo:" COR_RESET " vigenere cifrar -t ATAQUE SOL\n");
+    }
+    else if (iguais(nome, "registrar") == 1)
+    {
+        printf(COR_VERDE "Sintaxe:" COR_RESET " registrar <usuario>\n");
+        printf("Pede a senha duas vezes e cria a conta.\n");
+        printf(COR_AMARELO "Exemplo:" COR_RESET " registrar ana\n");
+    }
+    else if (iguais(nome, "login") == 1)
+    {
+        printf(COR_VERDE "Sintaxe:" COR_RESET " login <usuario>\n");
+        printf("Pede a senha e inicia a sessao.\n");
+        printf(COR_AMARELO "Exemplo:" COR_RESET " login ana\n");
+    }
+    else if (iguais(nome, "logout") == 1)
+    {
+        printf(COR_VERDE "Sintaxe:" COR_RESET " logout\n");
+        printf(COR_AMARELO "Exemplo:" COR_RESET " logout\n");
+    }
+    else if (iguais(nome, "quem-sou") == 1)
+    {
+        printf(COR_VERDE "Sintaxe:" COR_RESET " quem-sou\n");
+        printf(COR_AMARELO "Exemplo:" COR_RESET " quem-sou\n");
     }
     else
     {

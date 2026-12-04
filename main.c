@@ -4,6 +4,7 @@
 #include "comandos.h"
 #include "arquivos.h"
 #include "cesar.h"
+#include "usuarios.h"
 
 int main(void){
     char comando[TAM];
@@ -43,6 +44,14 @@ int main(void){
         
         } else if (iguais(comando, "vigenere") == 1) {
             cmd_vigenere();
+        } else if (iguais(comando, "registrar") == 1) {
+            cmd_registrar();
+        } else if (iguais(comando, "login") == 1) {
+            cmd_login();
+        } else if (iguais(comando, "logout") == 1) {
+            cmd_logout();
+        } else if (iguais(comando, "quem-sou") == 1) {
+            cmd_quem_sou();
         } else {
             printf(COR_AMARELO "Comando desconhecido: %s (digite ajuda)\n" COR_RESET, comando);
         }
