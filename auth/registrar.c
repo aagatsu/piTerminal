@@ -64,5 +64,5 @@ void cmd_registrar(void)
     fprintf(arquivo, "%s %s\n", usuario, senha_guardada);
     fclose(arquivo);
 
-    printf(COR_VERDE "Usuario %s cadastrado com sucesso.\n" COR_RESET, usuario);
+    printf(COR_VERDE "Usuario %s cadastrado com sucesso, agora voce poder fazer o login para ver os comandos!\n" COR_RESET, usuario);
 }

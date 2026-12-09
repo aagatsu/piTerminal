@@ -46,5 +46,5 @@ void cmd_login(void)
 
     logado = 1;
     copiar(usuario_logado, usuario);
-    printf(COR_VERDE "Bem-vindo, %s!\n" COR_RESET, usuario_logado);
+    printf(COR_VERDE "Bem-vindo, %s! digite:" COR_AMARELO" 'comandos' " COR_VERDE "para ver a lista de comandos.\n" COR_RESET, usuario_logado);
 }

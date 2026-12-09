@@ -4,6 +4,23 @@
 #include "entrada.h"
 #include "auth/auth.h"
 
+void cmd_comandos(void)
+{
+    printf(COR_VERDE "\nComandos disponiveis:\n" COR_RESET);
+    printf("  " COR_ROXO "ajuda" COR_RESET " [comando]    explica um comando\n");
+    printf("  " COR_ROXO "comandos" COR_RESET "           lista os comandos\n");
+    printf("  " COR_ROXO "sair" COR_RESET "               encerra o terminal\n");
+    printf("  " COR_ROXO "ec" COR_RESET " <texto>         repete o texto na tela\n");
+    printf("  " COR_ROXO "criar" COR_RESET " <arq> <txt>  cria um arquivo com o texto\n");
+    printf("  " COR_ROXO "cat" COR_RESET " <arq>          mostra o conteudo de um arquivo\n");
+    printf("  " COR_ROXO "cesar cifrar" COR_RESET "       cifra com a cifra de Cesar\n");
+    printf("  " COR_ROXO "cesar decifrar" COR_RESET "     decifra com a cifra de Cesar\n");
+    printf("  " COR_ROXO "vigenere cifrar" COR_RESET "     cifra com a cifra de Vigenere\n");
+    printf("  " COR_ROXO "vigenere decifrar" COR_RESET "   decifra com a cifra de Vigenere\n");
+    printf("  " COR_ROXO "logout" COR_RESET "             encerra a sessao atual\n");
+    printf("  " COR_ROXO "quem-sou" COR_RESET "           informa o usuario da sessao\n");
+}
+
 void cmd_ajuda(void)
 {
     char nome[TAM];
@@ -12,28 +29,25 @@ void cmd_ajuda(void)
     {
         if (logado == 0)
         {
-            printf(COR_AMARELO "\nAcesso restrito: " COR_RESET
-                   "use 'login <usuario>' ou 'registrar <usuario>' para executar os comandos.\n");
+            printf(COR_VERDE "\nPara acessar o terminal, faca login ou registro:\n" COR_RESET);
+            printf("  " COR_ROXO "registrar" COR_RESET " <user>   cria uma conta de usuario\n");
+            printf("  " COR_ROXO "login" COR_RESET " <user>       inicia uma sessao\n");
+            printf("  " COR_ROXO "sair" COR_RESET "               encerra o terminal\n");
         }
-        printf(COR_VERDE "\nComandos disponiveis:\n" COR_RESET);
-        printf("  " COR_ROXO "ajuda" COR_RESET " [comando]    lista os comandos ou explica um comando\n");
-        printf("  " COR_ROXO "sair" COR_RESET "               encerra o terminal\n");
-        printf("  " COR_ROXO "ec" COR_RESET " <texto>         repete o texto na tela\n");
-        printf("  " COR_ROXO "criar" COR_RESET " <arq> <txt>  cria um arquivo com o texto\n");
-        printf("  " COR_ROXO "cat" COR_RESET " <arq>          mostra o conteudo de um arquivo\n");
-        printf("  " COR_ROXO "cesar cifrar" COR_RESET "       cifra com a cifra de Cesar\n");
-        printf("  " COR_ROXO "cesar decifrar" COR_RESET "     decifra com a cifra de Cesar\n");
-        printf("  " COR_ROXO "vigenere cifrar" COR_RESET "     cifra com a cifra de Vigenere\n");
-        printf("  " COR_ROXO "vigenere decifrar" COR_RESET "   decifra com a cifra de Vigenere\n");
-        printf("  " COR_ROXO "registrar" COR_RESET " <user>   cria uma conta de usuario\n");
-        printf("  " COR_ROXO "login" COR_RESET " <user>       inicia uma sessao\n");
-        printf("  " COR_ROXO "logout" COR_RESET "             encerra a sessao atual\n");
-        printf("  " COR_ROXO "quem-sou" COR_RESET "           informa o usuario da sessao\n");
+        else
+        {
+            cmd_comandos();
+        }
     }
     else if (iguais(nome, "ajuda") == 1)
     {
         printf(COR_VERDE "Sintaxe:" COR_RESET " ajuda ou ajuda <comando>\n");
         printf(COR_AMARELO "Exemplo:" COR_RESET " ajuda cesar\n");
+    }
+    else if (iguais(nome, "comandos") == 1)
+    {
+        printf(COR_VERDE "Sintaxe:" COR_RESET " comandos\n");
+        printf(COR_AMARELO "Exemplo:" COR_RESET " comandos\n");
     }
     else if (iguais(nome, "sair") == 1)
     {

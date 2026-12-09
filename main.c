@@ -23,8 +23,8 @@ int main(void){
     printf("                                      MATRIX\n");
     printf("==============================================================================\n\n" COR_RESET);
 
-    printf("Terminal PI II - digite " COR_AMARELO " 'ajuda' " COR_RESET " para ver os comandos.\n");
-    
+    printf("Terminal PI II - digite " COR_AMARELO " 'ajuda' " COR_RESET " para consultar as opcoes de acesso.\n");
+
     while (continuar == 1) {
         if (logado == 1) {
             printf(COR_VERDE "%s" COR_RESET "> ", usuario_logado);
@@ -50,6 +50,8 @@ int main(void){
 
         if (iguais(comando, "ajuda") == 1) {
             cmd_ajuda();
+        } else if (iguais(comando, "comandos") == 1) {
+            cmd_comandos();
         } else if (iguais(comando, "sair") == 1) {
             encerrar_sessao();
             printf("Ate logo!\n");
