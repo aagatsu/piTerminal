@@ -2,6 +2,7 @@
 #include "comandos.h"
 #include "cores.h"
 #include "entrada.h"
+#include "auth/auth.h"
 
 void cmd_ajuda(void)
 {
@@ -9,6 +10,11 @@ void cmd_ajuda(void)
 
     if (ler_palavra(nome) == 0)
     {
+        if (logado == 0)
+        {
+            printf(COR_AMARELO "\nAcesso restrito: " COR_RESET
+                   "use 'login <usuario>' ou 'registrar <usuario>' para executar os comandos.\n");
+        }
         printf(COR_VERDE "\nComandos disponiveis:\n" COR_RESET);
         printf("  " COR_ROXO "ajuda" COR_RESET " [comando]    lista os comandos ou explica um comando\n");
         printf("  " COR_ROXO "sair" COR_RESET "               encerra o terminal\n");
