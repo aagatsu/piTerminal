@@ -90,6 +90,7 @@ void cmd_ajuda(void)
     {
         printf(COR_VERDE "Sintaxe:" COR_RESET " registrar <usuario>\n");
         printf("Pede a senha duas vezes e cria a conta.\n");
+        printf("A senha nao pode conter apenas numeros.\n");
         printf(COR_AMARELO "Exemplo:" COR_RESET " registrar ana\n");
     }
     else if (iguais(nome, "login") == 1)

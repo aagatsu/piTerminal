@@ -101,7 +101,7 @@ Sessao encerrada.
 - **Letras:** as cifras preservam maiúsculas e minúsculas. Espaços, números, pontuação e letras acentuadas não mudam.
 - **Nomes de arquivo:** `criar` não aceita barras (`/` ou `\`).
 - **Usuário:** até 50 caracteres, sem espaços, e não pode repetir.
-- **Senha:** de 1 a 50 caracteres, sem espaços nem aspas. Antes de ser gravada, é cifrada com Vigenère usando a chave `matrix`.
+- **Senha:** de 1 a 50 caracteres, sem espaços nem aspas e sem conter apenas números. Antes de ser gravada, é cifrada com Vigenère usando a chave `matrix`.
 
 ## Organização do código
 

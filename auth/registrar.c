@@ -44,6 +44,10 @@ void cmd_registrar(void)
         printf(COR_VERMELHO "Erro: " COR_RESET "a senha nao pode ter espacos nem aspas.\n");
         return;
     }
+    if (tem_somente_numeros(senha1) == 1) {
+        printf(COR_VERMELHO "Erro: " COR_RESET "a senha nao pode conter apenas numeros.\n");
+        return;
+    }
     if (pedir_senha("Repita a senha: ", senha2) == 0) {
         printf(COR_VERMELHO "Erro: " COR_RESET "senha nao confirmada.\n");
         return;

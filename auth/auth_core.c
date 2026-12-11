@@ -40,6 +40,21 @@ int tem_espaco(char texto[])
     return 0;
 }
 
+int tem_somente_numeros(char texto[])
+{
+    int i;
+
+    if (texto[0] == '\0') {
+        return 0;
+    }
+    for (i = 0; texto[i] != '\0'; i++) {
+        if (texto[i] < '0' || texto[i] > '9') {
+            return 0;
+        }
+    }
+    return 1;
+}
+
 void copiar(char destino[], char origem[])
 {
     int i = 0;
